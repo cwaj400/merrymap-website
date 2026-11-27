@@ -1,0 +1,208 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'What is Merrymap?';
+const description =
+	'Merrymap maps real interactions to data points which can be queried on the fly.';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<h1>What is Merrymap?</h1>
+				<p class="lead">
+					Merrymap maps real interactions to data points which can be queried on the fly.
+				</p>
+			</section>
+
+			<figure class="flow" aria-label="Interactions become data points, which you can query">
+				<div class="flow-col">
+					<span class="flow-label">Real interactions</span>
+					<ul class="chips">
+						<li>A conversation</li>
+						<li>A visit</li>
+						<li>An enquiry</li>
+					</ul>
+				</div>
+				<span class="arrow" aria-hidden="true">&rarr;</span>
+				<div class="flow-col">
+					<span class="flow-label">Data points</span>
+					<div class="dots" aria-hidden="true">
+						<span></span><span></span><span></span><span></span><span></span><span></span>
+						<span></span><span></span><span></span>
+					</div>
+				</div>
+				<span class="arrow" aria-hidden="true">&rarr;</span>
+				<div class="flow-col">
+					<span class="flow-label">Your question</span>
+					<div class="query">Who did we speak to this week?</div>
+				</div>
+			</figure>
+
+			<section>
+				<h2>How it works</h2>
+				<ol class="steps">
+					<li>
+						<h3>Something real happens</h3>
+						<p>A conversation, a visit, an enquiry. The everyday interactions that usually go unrecorded.</p>
+					</li>
+					<li>
+						<h3>Merrymap maps it</h3>
+						<p>Each interaction becomes a data point, linked to the people, places and times involved.</p>
+					</li>
+					<li>
+						<h3>You ask, it answers</h3>
+						<p>Query your data on the fly. No reports to build first and no waiting for someone to pull the numbers.</p>
+					</li>
+				</ol>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		width: 860px;
+	}
+	.intro {
+		margin-bottom: 2.5em;
+	}
+	.lead {
+		font-size: 1.3em;
+		line-height: 1.5;
+		color: rgb(var(--black));
+		margin: 0;
+	}
+
+	.flow {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr auto 1fr;
+		align-items: start;
+		gap: 1em;
+		margin: 0 0 3em;
+		padding: 1.5em;
+		background: white;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 12px;
+	}
+	.flow-col {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6em;
+		min-width: 0;
+	}
+	.flow-label {
+		font-size: 0.7em;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: rgb(var(--gray));
+	}
+	.chips {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4em;
+	}
+	.chips li {
+		font-size: 0.8em;
+		padding: 0.3em 0.7em;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 6px;
+		background: rgb(var(--gray-light), 35%);
+	}
+	.arrow {
+		align-self: center;
+		font-size: 1.4em;
+		color: rgb(var(--gray));
+	}
+	.dots {
+		display: grid;
+		grid-template-columns: repeat(3, 14px);
+		gap: 12px;
+	}
+	.dots span {
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+	.dots span:nth-child(even) {
+		opacity: 0.45;
+	}
+	.query {
+		font-size: 0.8em;
+		padding: 0.6em 0.8em;
+		border: 1px solid var(--accent);
+		border-radius: 6px;
+		color: rgb(var(--black));
+		line-height: 1.4;
+	}
+
+	h2 {
+		font-size: 1.6em;
+		margin-bottom: 1em;
+	}
+	.steps {
+		list-style: none;
+		counter-reset: step;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 1.5em;
+	}
+	.steps li {
+		counter-increment: step;
+		position: relative;
+		padding-left: 2.6em;
+	}
+	.steps li::before {
+		content: counter(step);
+		position: absolute;
+		left: 0;
+		top: 0.1em;
+		width: 1.7em;
+		height: 1.7em;
+		border-radius: 50%;
+		background: rgb(var(--black));
+		color: white;
+		font-size: 0.85em;
+		font-weight: 700;
+		display: grid;
+		place-items: center;
+	}
+	.steps h3 {
+		font-size: 1.1em;
+		margin-bottom: 0.2em;
+	}
+	.steps p {
+		margin: 0;
+	}
+
+	@media (max-width: 720px) {
+		.flow {
+			grid-template-columns: 1fr;
+			gap: 0.8em;
+		}
+		.arrow {
+			transform: rotate(90deg);
+			justify-self: start;
+			margin-left: 0.3em;
+		}
+		.chips {
+			flex-direction: row;
+			flex-wrap: wrap;
+		}
+	}
+</style>

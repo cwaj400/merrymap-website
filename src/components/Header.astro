@@ -11,6 +11,11 @@ import { SITE_TITLE } from '../consts';
 			<HeaderLink href="/blog">Blog</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
 		</div>
+		<a
+			href="/what-is-merrymap"
+			class:list={['cta', { active: Astro.url.pathname.startsWith('/what-is-merrymap') }]}
+			>What is Merrymap?</a
+		>
 		<div class="social-links">
 			<a href="https://m.webtoo.ls/@astro" target="_blank">
 				<span class="sr-only">Follow Astro on Mastodon</span>
@@ -73,11 +78,39 @@ import { SITE_TITLE } from '../consts';
 		text-decoration: none;
 		border-bottom-color: var(--accent);
 	}
+	.internal-links {
+		margin-left: auto;
+	}
+	nav a.cta {
+		margin-left: 1em;
+		padding: 0.45em 1em;
+		border: 0;
+		border-radius: 999px;
+		background: var(--accent);
+		color: white;
+		font-size: 0.85em;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+	nav a.cta:hover,
+	nav a.cta.active {
+		background: var(--accent-dark);
+	}
 	.social-links,
 	.social-links a {
 		display: flex;
 	}
+	.social-links {
+		margin-left: 1.5em;
+	}
 	@media (max-width: 720px) {
+		nav {
+			flex-wrap: wrap;
+			padding-bottom: 0.75em;
+		}
+		nav a.cta {
+			margin-left: 0;
+		}
 		.social-links {
 			display: none;
 		}
